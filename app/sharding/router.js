@@ -15,7 +15,7 @@ const companiesOnOtherNode = new Set([
   'Eu Sleeper',
   'Breng',
   'EB',
-  'Kelois',
+  'Keolis',
 ]);
 
 export function getHomeNodeId(company) {
@@ -32,9 +32,7 @@ export function getWriteNodeIds(company) {
 }
 
 export function getReadNodeIds(company) {
-  const homeNodeId = getHomeNodeId(company);
-
-  return [homeNodeId, CENTRAL_NODE_ID];
+  return [CENTRAL_NODE_ID, getHomeNodeId(company)];
 }
 
 export default [CENTRAL_NODE_ID, NS_NODE_ID, OTHER_COMPANIES_NODE_ID];

@@ -6,7 +6,7 @@ const pool0 = mysql.createPool({
   user: config.DB_USER,
   password: config.DB_PASSWORD,
   database: config.DB_NAME,
-  port: config.DB_PORT,
+  port: 61165,
   waitForConnections: true,
   connectionLimit: 10, 
   maxIdle: 10,         
@@ -22,7 +22,7 @@ const pool1 = mysql.createPool({
   user: config.DB_USER,
   password: config.DB_PASSWORD,
   database: config.DB_NAME,
-  port: config.DB_PORT,
+  port: 61166,
   waitForConnections: true,
   connectionLimit: 10, 
   maxIdle: 10,         
@@ -38,7 +38,7 @@ const pool2 = mysql.createPool({
   user: config.DB_USER,
   password: config.DB_PASSWORD,
   database: config.DB_NAME,
-  port: config.DB_PORT,
+  port: 61167,
   waitForConnections: true,
   connectionLimit: 10, 
   maxIdle: 10,         
@@ -48,6 +48,5 @@ const pool2 = mysql.createPool({
   keepAliveInitialDelay: 0,
   connectTimeout: 1000,
 });
-
 
 export default [pool0,pool1,pool2];

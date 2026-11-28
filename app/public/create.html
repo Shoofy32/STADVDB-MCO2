@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Record</title>
+</head>
+<body>
+  <p><a href="/">Home</a></p>
+  <h1>Create a record</h1>
+  <form id="create-form">
+    <p><label>Record ID: <input name="id" required></label></p>
+    <p><label>Type: <input name="type" required></label></p>
+    <p><label>Company: <select name="company" required>
+      <option value="" disabled selected>-- Select an option --</option>
+      <option value="Arriva">Arriva</option>
+      <option value="Blauwnet">Blauwnet</option>
+      <option value="Breng">Breng</option>
+      <option value="DB">DB</option>
+      <option value="EB">EB</option>
+      <option value="Eu Sleeper">Eu Sleeper</option>
+      <option value="Eurobahn">Eurobahn</option>
+      <option value="Keolis">Keolis</option>
+      <option value="NMBS">NMBS</option>
+      <option value="NS">NS</option>
+      <option value="NS Int">NS Int</option>
+      <option value="R-net">R-net</option>
+      <option value="RRReis">RRReis</option>
+      <option value="VIAS"></option>
+    </select></p>
+    <p><label>Train number: <input name="number" required></label></p>
+    <p><label>Completely cancelled status:</label><select name="cancelledStatus" required>
+      <option value="" disabled selected>-- Select an option --</option>
+      <option value="0">False</option>
+      <option value="1">True</option>
+    </select></p>
+    <button type="submit">Create</button>
+  </form>
+  <pre id="result" aria-live="polite"></pre>
+  <script>
+    const form = document.querySelector('#create-form');
+    const result = document.querySelector('#result');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const record = Object.fromEntries(new FormData(form));
+
+      try {
+        const response = await fetch('/records', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(record),
+        });
+        const body = await response.text();
+        if (!response.ok) throw new Error(body || `Request failed (${response.status})`);
+        result.textContent = body || 'Record created.';
+      } catch (error) {
+        result.textContent = `Error: ${error.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

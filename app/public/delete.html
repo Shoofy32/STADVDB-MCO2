@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete Record</title>
+</head>
+<body>
+  <p><a href="/">Home</a></p>
+  <h1>Delete a record</h1>
+  <form id="delete-form">
+    <p><label>Record ID: <input name="id" required></label></p>
+    <p><label>Company: <select name="company" required>
+      <option value="" disabled selected>-- Select an option --</option>
+      <option value="Arriva">Arriva</option>
+      <option value="Blauwnet">Blauwnet</option>
+      <option value="Breng">Breng</option>
+      <option value="DB">DB</option>
+      <option value="EB">EB</option>
+      <option value="Eu Sleeper">Eu Sleeper</option>
+      <option value="Eurobahn">Eurobahn</option>
+      <option value="Keolis">Keolis</option>
+      <option value="NMBS">NMBS</option>
+      <option value="NS">NS</option>
+      <option value="NS Int">NS Int</option>
+      <option value="R-net">R-net</option>
+      <option value="RRReis">RRReis</option>
+      <option value="VIAS"></option>
+    </select></p>
+    <button type="submit">Delete</button>
+  </form>
+  <pre id="result" aria-live="polite"></pre>
+  <script>
+    const form = document.querySelector('#delete-form');
+    const result = document.querySelector('#result');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(form));
+      const query = new URLSearchParams({ company: values.company });
+
+      try {
+        const response = await fetch(
+          `/records/${encodeURIComponent(values.id)}?${query}`,
+          { method: 'DELETE' },
+        );
+        const body = await response.text();
+        if (!response.ok) throw new Error(body || `Request failed (${response.status})`);
+        result.textContent = 'Record deleted.';
+      } catch (error) {
+        result.textContent = `Error: ${error.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
