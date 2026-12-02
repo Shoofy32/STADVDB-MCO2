@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Status - Railway Records</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <p><a href="/">Home</a></p>
+  <h1>System Status</h1>
+  <p id="connection-status" role="status" aria-live="polite">Loading status…</p>
+  <p>Last checked: <time id="last-checked">—</time></p>
+  <button id="refresh" type="button">Refresh now</button>
+
+  <main id="status-content" aria-live="polite">
+    <p>Loading node and replication information…</p>
+  </main>
+
+  <script>
+    const refreshIntervalMs = 5000;
+    const connectionStatus = document.querySelector('#connection-status');
+    const lastChecked = document.querySelector('#last-checked');
+    const statusContent = document.querySelector('#status-content');
+    let lastSnapshot = null;
+    let requestInProgress = false;
+
+    function addText(parent, tagName, text, className) {
+      const element = document.createElement(tagName);
+      element.textContent = text;
+      if (className) element.className = className;
+      parent.append(element);
+      return element;
+    }
+
+    function addDefinition(list, label, value) {
+      addText(list, 'dt', label);
+      addText(list, 'dd', value == null ? '—' : String(value));
+    }
+
+    function formatDate(value) {
+      if (!value) return '—';
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString();
+    }
+
+    function renderLogs(parent, logs) {
+      const details = document.createElement('details');
+      addText(details, 'summary', `Replication log (${logs.length})`);
+
+      if (logs.length === 0) {
+        addText(details, 'p', 'No replication log entries.');
+        parent.append(details);
+        return;
+      }
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-wrap';
+      const table = document.createElement('table');
+      const fields = [
+        ['operation_id', 'Operation ID'],
+        ['record_id', 'Record ID'],
+        ['operation', 'Operation'],
+        ['source_node', 'Source'],
+        ['target_node', 'Target'],
+        ['status', 'Status'],
+        ['created_at', 'Created'],
+        ['applied_at', 'Applied']
+      ];
+      const head = document.createElement('thead');
+      const headerRow = document.createElement('tr');
+      for (const [, label] of fields) addText(headerRow, 'th', label);
+      head.append(headerRow);
+      table.append(head);
+
+      const body = document.createElement('tbody');
+      for (const log of logs) {
+        const row = document.createElement('tr');
+        for (const [field] of fields) {
+          const value = log[field];
+          addText(row, 'td', field.endsWith('_at') ? formatDate(value) : value == null ? '—' : String(value));
+        }
+        body.append(row);
+      }
+      table.append(body);
+      wrapper.append(table);
+      details.append(wrapper);
+      parent.append(details);
+    }
+
+    function renderStatus(status) {
+      statusContent.replaceChildren();
+
+      const overview = document.createElement('section');
+      overview.className = 'panel';
+      addText(overview, 'h2', 'Application');
+      const appInfo = document.createElement('dl');
+      addDefinition(appInfo, 'Serving node', status.appNodeId);
+      addDefinition(appInfo, 'Failure simulation enabled', status.failureSimulationEnabled);
+      overview.append(appInfo);
+      statusContent.append(overview);
+
+      const nodesHeading = addText(statusContent, 'h2', 'Nodes');
+      const nodeGrid = document.createElement('div');
+      nodeGrid.className = 'node-grid';
+
+      for (const node of status.nodes) {
+        const card = document.createElement('section');
+        card.className = 'node';
+        const state = node.simulatedOffline
+          ? 'Simulated offline'
+          : node.available
+            ? 'Available'
+            : 'Unavailable';
+
+        addText(card, 'h2', `Node ${node.nodeId}`);
+        addText(card, 'p', state, node.available && !node.simulatedOffline ? 'available' : 'unavailable');
+
+        const info = document.createElement('dl');
+        addDefinition(info, 'Simulated offline', node.simulatedOffline);
+        addDefinition(info, 'Database version', node.databaseVersion);
+        addDefinition(info, 'Pending replications', node.pending);
+        addDefinition(info, 'Applied replications', node.applied);
+        if (node.error) addDefinition(info, 'Error', node.error);
+        card.append(info);
+        renderLogs(card, node.logs || []);
+        nodeGrid.append(card);
+      }
+      statusContent.insertBefore(nodeGrid, nodesHeading.nextSibling);
+
+      const recovery = document.createElement('section');
+      recovery.className = 'panel';
+      addText(recovery, 'h2', 'Recovery');
+      addText(recovery, 'p', `Running: ${status.recovery.running}`);
+      const lastRun = status.recovery.lastRun;
+      if (lastRun) {
+        addText(recovery, 'p', `Last run finished: ${formatDate(lastRun.finishedAt)}`);
+        addText(recovery, 'p', `Writes applied: ${lastRun.applied}`);
+        if (lastRun.errors?.length) {
+          addText(recovery, 'p', `Errors: ${JSON.stringify(lastRun.errors)}`, 'error');
+        }
+      } else {
+        addText(recovery, 'p', 'No recovery run has completed yet.');
+      }
+      statusContent.append(recovery);
+    }
+
+    async function refreshStatus() {
+      if (requestInProgress) return;
+      requestInProgress = true;
+
+      try {
+        const response = await fetch('/system/status', {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' }
+        });
+        const status = await response.json();
+        if (!response.ok) {
+          throw new Error(status.error || `Request failed (${response.status})`);
+        }
+        if (!Array.isArray(status.nodes) || !status.recovery) {
+          throw new Error('The status response has an unexpected format.');
+        }
+
+        const { checkedAt, ...statusData } = status;
+        const snapshot = JSON.stringify(statusData);
+        if (snapshot !== lastSnapshot) {
+          renderStatus(status);
+          lastSnapshot = snapshot;
+        }
+
+        lastChecked.textContent = formatDate(checkedAt);
+        connectionStatus.textContent = `Connected. Checking every ${refreshIntervalMs / 1000} seconds; the display updates when status changes.`;
+        connectionStatus.className = 'available';
+      } catch (error) {
+        connectionStatus.textContent = `Status refresh failed: ${error.message}`;
+        connectionStatus.className = 'error';
+      } finally {
+        requestInProgress = false;
+      }
+    }
+
+    document.querySelector('#refresh').addEventListener('click', refreshStatus);
+    refreshStatus();
+    setInterval(refreshStatus, refreshIntervalMs);
+  </script>
+</body>
+</html>
