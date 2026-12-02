@@ -44,9 +44,27 @@
           `/records/${encodeURIComponent(values.id)}?${query}`,
           { method: 'DELETE' },
         );
+
         const body = await response.text();
-        if (!response.ok) throw new Error(body || `Request failed (${response.status})`);
+
+        if (!response.ok) {
+          let message = `Request failed (${response.status})`;
+
+          try {
+            const data = JSON.parse(body);
+
+            if (typeof data?.error === 'string') message = data.error;
+
+          } catch (error) {
+            // use the status message if the response isnt JSON
+          }
+          throw new Error(message);
+        }
         result.textContent = 'Record deleted.';
+        if (response.headers.get('X-Replication-Status') === 'pending') {
+          result.textContent += '\nSaved on one database. Replication to the other database is pending.';
+        }
+
       } catch (error) {
         result.textContent = `Error: ${error.message}`;
       }

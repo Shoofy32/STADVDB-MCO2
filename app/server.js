@@ -1,20 +1,26 @@
 import config from './config.js';
-import express from 'express';
-import router from './routes/records.js';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import app from './app.js';
+import pools from './db/pools.js';
+import { startRecoveryWorker } from './services/recoveryService.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const app = express();
-app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/records', router);
-
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+let stopRecovery;
+const server = app.listen(config.PORT, config.HOST, () => {
+  console.log(`Server running on port ${server.address().port} (node ${config.NODE_ID || 0})`);
+  stopRecovery = startRecoveryWorker();
+  if (process.send) process.send({ port: server.address().port });
 });
 
-const port = config.PORT;
-app.listen(port, () => console.log("Server running"));
+let stopping = false;
+function stop() {
+  if (stopping) return;
+  stopping = true;
+  if (stopRecovery) stopRecovery();
+  server.close(async () => {
+    await Promise.allSettled(pools.map(pool => pool.end()));
+    process.exit(0);
+  });
+}
+
+process.on('SIGINT', stop);
+process.on('SIGTERM', stop);
+process.on('message', message => { if (message === 'stop') stop(); });

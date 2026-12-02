@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS replication_log (
+  log_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  operation_id CHAR(36) NOT NULL UNIQUE,
+  source_node TINYINT NOT NULL,
+  target_node TINYINT NOT NULL,
+  record_id INT NOT NULL,
+  operation VARCHAR(10) NOT NULL,
+  payload JSON NOT NULL,
+  status VARCHAR(10) NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  applied_at TIMESTAMP NULL DEFAULT NULL,
+  INDEX pending_delivery (target_node, status, log_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS replication_receipts (
+  operation_id CHAR(36) PRIMARY KEY,
+  applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS record_versions (
+  record_id INT PRIMARY KEY,
+  company VARCHAR(20) NOT NULL,
+  version BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  source_node TINYINT NOT NULL DEFAULT 0,
+  is_deleted BOOLEAN NOT NULL DEFAULT FALSE
+) ENGINE=InnoDB;

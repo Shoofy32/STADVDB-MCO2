@@ -5,7 +5,13 @@
   "main": "index.js",
   "scripts": {
     "start" : "node app/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "db:setup": "node scripts/setupDatabase.js",
+    "db:check": "node scripts/checkDatabase.js",
+    "db:recover": "node scripts/recoverDatabase.js",
+    "test": "node scripts/runExperiments.js --run",
+    "test:setup": "node --env-file=.env.test scripts/setupDatabase.js",
+    "test:serve": "node --env-file=.env.test app/server.js",
+    "test:integration": "node scripts/runExperiments.js"
   },
   "repository": {
     "type": "git",
@@ -15,6 +21,9 @@
   "author": "",
   "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
   "bugs": {
     "url": "https://github.com/Shoofy32/STADVDB-MCO2/issues"
   },
