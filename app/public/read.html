@@ -43,9 +43,27 @@
         const response = await fetch(
           `/records/${encodeURIComponent(values.id)}?${query}`,
         );
+
         const body = await response.text();
-        if (!response.ok) throw new Error(body || `Request failed (${response.status})`);
+
+        if (!response.ok) {
+          let message = `Request failed (${response.status})`;
+
+          try {
+            const data = JSON.parse(body);
+
+            if (typeof data?.error === 'string') message = data.error;
+
+          } catch (error) {
+            // use the status message if the response isnt JSON
+          }
+          throw new Error(message);
+        }
         result.textContent = JSON.stringify(JSON.parse(body), null, 2);
+        const nodeId = response.headers.get('X-Read-Node');
+
+        if (nodeId !== null) result.textContent += `\nRead served by node ${nodeId}.`;
+
       } catch (error) {
         result.textContent = `Error: ${error.message}`;
       }
