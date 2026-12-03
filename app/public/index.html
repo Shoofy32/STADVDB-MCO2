@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Railway Records</title>
   <link rel="stylesheet" href="/css/site.css">
-  <script type="module" src="javascript/index.js"></script>
 </head>
 <body>
   <h1>Railway Records</h1>
@@ -19,11 +18,95 @@
   <p>Tests and Monitoring</p>
    <ul>
     <li><a href="/system-status.html">View status of nodes</a></li>
+    <li><input id="demo" type="text" placeholder="Enter Demo Token to use the following commands"> <button id="demoSubmit">Submit</button></li>
     <li><button id="take-node0-offline">Take node 0 offline</button> <button id="take-node0-online">Take node 0 online</button></li>
     <li><button id="take-node1-offline">Take node 1 offline</button> <button id="take-node1-online">Take node 1 online</button></li>
     <li><button id="take-node2-offline">Take node 2 offline</button> <button id="take-node2-online">Take node 2 online</button></li>
   </ul>
 
   <pre id="result" aria-live="polite"></pre>
+
+  <script>
+    const result = document.querySelector('#result');
+
+    let demo 
+    document.getElementById('demoSubmit').addEventListener('click', async() =>{
+      demo = document.getElementById('demo').value.trim();
+      result.textContent='Demo token set';
+    });
+
+    document.getElementById('take-node0-offline').addEventListener('click', async () => {
+      const response = await fetch('/system/nodes/0/failure', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Demo-Token': demo
+        },
+        body: JSON.stringify({ offline: true })
+      });
+
+      result.textContent = JSON.stringify(await response.json(), null, 2);
+    });
+    document.getElementById('take-node1-offline').addEventListener('click', async () => {
+      const response = await fetch('/system/nodes/1/failure', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Demo-Token': demo
+        },
+        body: JSON.stringify({ offline: true })
+      });
+
+      result.textContent = JSON.stringify(await response.json(), null, 2);
+    });
+    document.getElementById('take-node2-offline').addEventListener('click', async () => {
+      const response = await fetch('/system/nodes/2/failure', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Demo-Token': demo
+        },
+        body: JSON.stringify({ offline: true })
+      });
+
+      result.textContent = JSON.stringify(await response.json(), null, 2);
+    });
+    document.getElementById('take-node0-online').addEventListener('click', async () => {
+      const response = await fetch('/system/nodes/0/failure', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Demo-Token': demo
+        },
+        body: JSON.stringify({ offline: false })
+      });
+
+      result.textContent = JSON.stringify(await response.json(), null, 2);
+    });
+    document.getElementById('take-node1-online').addEventListener('click', async () => {
+      const response = await fetch('/system/nodes/1/failure', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Demo-Token': demo
+        },
+        body: JSON.stringify({ offline: false })
+      });
+
+      result.textContent = JSON.stringify(await response.json(), null, 2);
+    });
+    document.getElementById('take-node2-online').addEventListener('click', async () => {
+      const response = await fetch('/system/nodes/2/failure', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Demo-Token': demo
+        },
+        body: JSON.stringify({ offline: false })
+      });
+
+      result.textContent = JSON.stringify(await response.json(), null, 2);
+    });
+  </script>
 </body>
 </html>
