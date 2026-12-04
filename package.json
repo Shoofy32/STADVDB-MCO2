@@ -11,7 +11,8 @@
     "test": "node scripts/runExperiments.js --run",
     "test:setup": "node --env-file=.env.test scripts/setupDatabase.js",
     "test:serve": "node --env-file=.env.test app/server.js",
-    "test:integration": "node scripts/runExperiments.js"
+    "test:integration": "node scripts/runExperiments.js",
+    "test:isolation": "node scripts/isolationBenchmark.js"
   },
   "repository": {
     "type": "git",

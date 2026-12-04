@@ -38,3 +38,9 @@ npm test
 This runs the seven required cases three times each and saves results in
 results/. To use the normal website with the test databases instead:
 npm run test:serve
+
+To compare the four isolation levels on the test databases, run:
+npm run test:isolation
+
+This restarts the three app instances once per level (set through TX_ISOLATION)
+and saves throughput, deadlock and dirty-read results in results/.

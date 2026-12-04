@@ -8,7 +8,7 @@ export async function runTransaction(nodeId, operation, readOnly = false) {
 
   try {
     connection = await pools[nodeId].getConnection();
-    await connection.execute('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+    await connection.execute(`SET TRANSACTION ISOLATION LEVEL ${process.env.TX_ISOLATION || 'READ COMMITTED'}`);
     await connection.beginTransaction();
     transactionStarted = true;
     const result = await operation(connection);

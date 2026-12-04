@@ -32,7 +32,7 @@ const report = {
   mode: 'real-database HTTP integration',
   database: process.env.DB_NAME,
   startedAt: new Date().toISOString(),
-  isolation: 'READ COMMITTED for write transactions and held demonstration reads',
+  isolation: process.env.TX_ISOLATION || 'READ COMMITTED for write transactions and held demonstration reads',
   consistency: 'Eventual convergence using per-record counters; higher node ID wins equal counters. Not globally serializable.',
   faultModel: 'Application-level simulated connection failure, applied to all three app instances; databases and VMs remain running.',
   results: [],

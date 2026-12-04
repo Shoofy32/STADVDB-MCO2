@@ -158,7 +158,9 @@ export async function runExperimentCases(request, onResult = () => {}) {
           await failNode(failedNode, false);
           const automatic = ['F2', 'F4'].includes(caseId);
           run.recoveryMethod = automatic ? 'Background worker; no manual recovery request' : 'Manual recovery request';
+          const restoredAt = Date.now();
           run.after = snapshot(await settle(id, home, expected, false, automatic), id);
+          run.recoveryMs = Date.now() - restoredAt;
         }
         run.passed = true;
 

@@ -1,0 +1,4362 @@
+{
+  "mode": "real-database HTTP integration",
+  "database": "mco2_test",
+  "startedAt": "2026-12-04T16:01:17.085Z",
+  "isolation": "READ COMMITTED",
+  "consistency": "Eventual convergence using per-record counters; higher node ID wins equal counters. Not globally serializable.",
+  "faultModel": "Application-level simulated connection failure, applied to all three app instances; databases and VMs remain running.",
+  "results": [
+    {
+      "caseId": "C1",
+      "name": "Concurrent reads on two nodes",
+      "repetition": 1,
+      "id": -1906135111,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:17.700Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:17.805Z",
+          "finishedAt": "2026-12-04T16:01:18.059Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135111,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 0
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:17.806Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "read",
+              "time": "2026-12-04T16:01:17.808Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:18.059Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 1,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:17.808Z",
+          "finishedAt": "2026-12-04T16:01:18.065Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135111,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 1
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:17.811Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "read",
+              "time": "2026-12-04T16:01:17.813Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:18.065Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400077806,
+          "commit": 1796400078059
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400077811,
+          "commit": 1796400078065
+        }
+      },
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135111,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "1",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "54928266-917f-4c2a-852d-d1640a09b013",
+              "record_id": -1906135111,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:17.000Z",
+              "applied_at": "2026-12-04T16:01:17.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135111,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "1",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:18.158Z"
+    },
+    {
+      "caseId": "C1",
+      "name": "Concurrent reads on two nodes",
+      "repetition": 2,
+      "id": -1906135110,
+      "company": "Arriva",
+      "startedAt": "2026-12-04T16:01:18.161Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:18.213Z",
+          "finishedAt": "2026-12-04T16:01:18.467Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135110,
+              "Service:Type": "Test",
+              "Service:Company": "Arriva",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 0
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:18.214Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "read",
+              "time": "2026-12-04T16:01:18.215Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:18.467Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 2,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:18.216Z",
+          "finishedAt": "2026-12-04T16:01:18.473Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135110,
+              "Service:Type": "Test",
+              "Service:Company": "Arriva",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 2
+          },
+          "trace": [
+            {
+              "nodeId": 2,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:18.219Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "read",
+              "time": "2026-12-04T16:01:18.221Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:18.473Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400078214,
+          "commit": 1796400078467
+        },
+        "second": {
+          "nodeId": 2,
+          "begin": 1796400078219,
+          "commit": 1796400078473
+        }
+      },
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135110,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "1",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "c6fb8a97-32d4-4a2c-9528-cd7d37b1f7c5",
+              "record_id": -1906135110,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:18.000Z",
+              "applied_at": "2026-12-04T16:01:18.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135110,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "1",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        }
+      ],
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:18.526Z"
+    },
+    {
+      "caseId": "C1",
+      "name": "Concurrent reads on two nodes",
+      "repetition": 3,
+      "id": -1906135109,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:18.527Z",
+      "transactions": [
+        {
+          "appNodeId": 1,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:18.572Z",
+          "finishedAt": "2026-12-04T16:01:18.825Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135109,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 1
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:18.573Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "read",
+              "time": "2026-12-04T16:01:18.574Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:18.825Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:18.572Z",
+          "finishedAt": "2026-12-04T16:01:18.827Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135109,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 0
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:18.573Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "read",
+              "time": "2026-12-04T16:01:18.574Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:18.827Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400078573,
+          "commit": 1796400078827
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400078573,
+          "commit": 1796400078825
+        }
+      },
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135109,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "1",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "f838882f-f8b8-49d7-9d98-8fe238e8be69",
+              "record_id": -1906135109,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:18.000Z",
+              "applied_at": "2026-12-04T16:01:18.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135109,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "1",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:18.891Z"
+    },
+    {
+      "caseId": "C2",
+      "name": "Concurrent write and read",
+      "repetition": 1,
+      "id": -1906135108,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:18.897Z",
+      "transactions": [
+        {
+          "appNodeId": 1,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:18.986Z",
+          "finishedAt": "2026-12-04T16:01:19.139Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135108,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 1
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:18.987Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "read",
+              "time": "2026-12-04T16:01:18.988Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:19.139Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:18.944Z",
+          "finishedAt": "2026-12-04T16:01:19.455Z",
+          "result": {
+            "Service:RDT-ID": -1906135108,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "e0e9fa75-7faa-42c1-96f1-94603e309052",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "2",
+              "status": "applied"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:18.945Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:18.947Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:19.450Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400078945,
+          "commit": 1796400079450
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400078987,
+          "commit": 1796400079139
+        }
+      },
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135108,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "e0e9fa75-7faa-42c1-96f1-94603e309052",
+              "record_id": -1906135108,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:18.000Z",
+              "applied_at": "2026-12-04T16:01:19.000Z"
+            },
+            {
+              "operation_id": "f0cb3606-67d5-4275-a3e8-993e04c4269f",
+              "record_id": -1906135108,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:18.000Z",
+              "applied_at": "2026-12-04T16:01:18.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135108,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:19.508Z"
+    },
+    {
+      "caseId": "C2",
+      "name": "Concurrent write and read",
+      "repetition": 2,
+      "id": -1906135107,
+      "company": "Arriva",
+      "startedAt": "2026-12-04T16:01:19.510Z",
+      "transactions": [
+        {
+          "appNodeId": 2,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:19.594Z",
+          "finishedAt": "2026-12-04T16:01:19.748Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135107,
+              "Service:Type": "Test",
+              "Service:Company": "Arriva",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 2
+          },
+          "trace": [
+            {
+              "nodeId": 2,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:19.596Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "read",
+              "time": "2026-12-04T16:01:19.597Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:19.748Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:19.553Z",
+          "finishedAt": "2026-12-04T16:01:20.070Z",
+          "result": {
+            "Service:RDT-ID": -1906135107,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "4d302101-4ea4-4947-b72c-8cb76d23a3d1",
+              "sourceNodeId": 0,
+              "targetNodeId": 2,
+              "version": "2",
+              "status": "applied"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:19.553Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:19.558Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:20.063Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400079553,
+          "commit": 1796400080063
+        },
+        "second": {
+          "nodeId": 2,
+          "begin": 1796400079596,
+          "commit": 1796400079748
+        }
+      },
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135107,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "4d302101-4ea4-4947-b72c-8cb76d23a3d1",
+              "record_id": -1906135107,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:19.000Z",
+              "applied_at": "2026-12-04T16:01:20.000Z"
+            },
+            {
+              "operation_id": "6fbfcf5b-95d8-4330-988e-997fa70210f1",
+              "record_id": -1906135107,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:19.000Z",
+              "applied_at": "2026-12-04T16:01:19.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135107,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        }
+      ],
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:20.129Z"
+    },
+    {
+      "caseId": "C2",
+      "name": "Concurrent write and read",
+      "repetition": 3,
+      "id": -1906135106,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:20.132Z",
+      "transactions": [
+        {
+          "appNodeId": 1,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:20.232Z",
+          "finishedAt": "2026-12-04T16:01:20.385Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135106,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 1
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:20.233Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "read",
+              "time": "2026-12-04T16:01:20.234Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:20.385Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:20.191Z",
+          "finishedAt": "2026-12-04T16:01:20.702Z",
+          "result": {
+            "Service:RDT-ID": -1906135106,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "a5e9ccef-c2a6-4938-a4a9-e14e71592170",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "2",
+              "status": "applied"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:20.191Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:20.193Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:20.696Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400080191,
+          "commit": 1796400080696
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400080233,
+          "commit": 1796400080385
+        }
+      },
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135106,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "a5e9ccef-c2a6-4938-a4a9-e14e71592170",
+              "record_id": -1906135106,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:20.000Z",
+              "applied_at": "2026-12-04T16:01:20.000Z"
+            },
+            {
+              "operation_id": "31af0b7b-309f-4a4b-a968-4b630f79d122",
+              "record_id": -1906135106,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:20.000Z",
+              "applied_at": "2026-12-04T16:01:20.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135106,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:20.749Z"
+    },
+    {
+      "caseId": "C3",
+      "name": "Concurrent writes on two nodes",
+      "repetition": 1,
+      "id": -1906135105,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:20.750Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:20.786Z",
+          "finishedAt": "2026-12-04T16:01:21.055Z",
+          "result": {
+            "Service:RDT-ID": -1906135105,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "023cdfdf-e590-45ae-8c25-fce3ff0920c0",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "2",
+              "status": "applied"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:20.786Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:20.788Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:21.041Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 1,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:20.787Z",
+          "finishedAt": "2026-12-04T16:01:21.070Z",
+          "result": {
+            "Service:RDT-ID": -1906135105,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0,
+            "replication": {
+              "operationId": "42832fde-7e03-4a2c-b121-bd46feecbf92",
+              "sourceNodeId": 1,
+              "targetNodeId": 0,
+              "version": "2",
+              "status": "applied"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:20.789Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "write",
+              "time": "2026-12-04T16:01:20.795Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:21.051Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400080786,
+          "commit": 1796400081041
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400080789,
+          "commit": 1796400081051
+        }
+      },
+      "expectedWinner": 1,
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135105,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "023cdfdf-e590-45ae-8c25-fce3ff0920c0",
+              "record_id": -1906135105,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:20.000Z",
+              "applied_at": "2026-12-04T16:01:21.000Z"
+            },
+            {
+              "operation_id": "c0a9a237-fba2-4c78-ac46-3fcc4e070af4",
+              "record_id": -1906135105,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:20.000Z",
+              "applied_at": "2026-12-04T16:01:20.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135105,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "42832fde-7e03-4a2c-b121-bd46feecbf92",
+              "record_id": -1906135105,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:20.000Z",
+              "applied_at": "2026-12-04T16:01:21.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:21.115Z"
+    },
+    {
+      "caseId": "C3",
+      "name": "Concurrent writes on two nodes",
+      "repetition": 2,
+      "id": -1906135104,
+      "company": "Arriva",
+      "startedAt": "2026-12-04T16:01:21.116Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:21.150Z",
+          "finishedAt": "2026-12-04T16:01:21.417Z",
+          "result": {
+            "Service:RDT-ID": -1906135104,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "9478f9fc-1006-4f0d-8b79-13fc23521269",
+              "sourceNodeId": 0,
+              "targetNodeId": 2,
+              "version": "2",
+              "status": "applied"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:21.151Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:21.153Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:21.406Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 2,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:21.150Z",
+          "finishedAt": "2026-12-04T16:01:21.428Z",
+          "result": {
+            "Service:RDT-ID": -1906135104,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0,
+            "replication": {
+              "operationId": "f43be1b3-f6c3-4fdd-aed4-f9a58c7dcbd4",
+              "sourceNodeId": 2,
+              "targetNodeId": 0,
+              "version": "2",
+              "status": "applied"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 2,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:21.154Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "write",
+              "time": "2026-12-04T16:01:21.160Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:21.413Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400081151,
+          "commit": 1796400081406
+        },
+        "second": {
+          "nodeId": 2,
+          "begin": 1796400081154,
+          "commit": 1796400081413
+        }
+      },
+      "expectedWinner": 2,
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135104,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 2,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "9478f9fc-1006-4f0d-8b79-13fc23521269",
+              "record_id": -1906135104,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:21.000Z",
+              "applied_at": "2026-12-04T16:01:21.000Z"
+            },
+            {
+              "operation_id": "728e5465-b47b-4312-a514-41e2df2f9f2d",
+              "record_id": -1906135104,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:21.000Z",
+              "applied_at": "2026-12-04T16:01:21.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135104,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 2,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "f43be1b3-f6c3-4fdd-aed4-f9a58c7dcbd4",
+              "record_id": -1906135104,
+              "operation": "update",
+              "source_node": 2,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:21.000Z",
+              "applied_at": "2026-12-04T16:01:21.000Z"
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:21.483Z"
+    },
+    {
+      "caseId": "C3",
+      "name": "Concurrent writes on two nodes",
+      "repetition": 3,
+      "id": -1906135103,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:21.486Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:21.536Z",
+          "finishedAt": "2026-12-04T16:01:21.802Z",
+          "result": {
+            "Service:RDT-ID": -1906135103,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "fd0ee889-e0ba-4b3f-9c42-83872c445a25",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "2",
+              "status": "applied"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:21.537Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:21.541Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:21.794Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 1,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:21.539Z",
+          "finishedAt": "2026-12-04T16:01:21.804Z",
+          "result": {
+            "Service:RDT-ID": -1906135103,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0,
+            "replication": {
+              "operationId": "59ed8f8c-2201-43f2-95cf-59ae75d9aab0",
+              "sourceNodeId": 1,
+              "targetNodeId": 0,
+              "version": "2",
+              "status": "applied"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:21.541Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "write",
+              "time": "2026-12-04T16:01:21.545Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:21.797Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400081537,
+          "commit": 1796400081794
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400081541,
+          "commit": 1796400081797
+        }
+      },
+      "expectedWinner": 1,
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135103,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "fd0ee889-e0ba-4b3f-9c42-83872c445a25",
+              "record_id": -1906135103,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:21.000Z",
+              "applied_at": "2026-12-04T16:01:21.000Z"
+            },
+            {
+              "operation_id": "b994f2fd-7299-46ea-a0e6-2a937ac8cfdb",
+              "record_id": -1906135103,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:21.000Z",
+              "applied_at": "2026-12-04T16:01:21.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135103,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "59ed8f8c-2201-43f2-95cf-59ae75d9aab0",
+              "record_id": -1906135103,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:21.000Z",
+              "applied_at": "2026-12-04T16:01:21.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:21.868Z"
+    },
+    {
+      "caseId": "F1",
+      "name": "Fragment write while central replication fails",
+      "repetition": 1,
+      "id": -1906135102,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:21.869Z",
+      "transactions": [
+        {
+          "appNodeId": 1,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:21.903Z",
+          "finishedAt": "2026-12-04T16:01:22.160Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135102,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 1
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:21.907Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "read",
+              "time": "2026-12-04T16:01:21.909Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:22.160Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 1,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:21.902Z",
+          "finishedAt": "2026-12-04T16:01:22.162Z",
+          "result": {
+            "Service:RDT-ID": -1906135102,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "115e31e5-b941-4c38-bdfe-9120ce36d03f",
+              "sourceNodeId": 1,
+              "targetNodeId": 0,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:21.905Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "write",
+              "time": "2026-12-04T16:01:21.908Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:22.161Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 1,
+          "begin": 1796400081905,
+          "commit": 1796400082161
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400081907,
+          "commit": 1796400082160
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135102,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "115e31e5-b941-4c38-bdfe-9120ce36d03f",
+              "record_id": -1906135102,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:21.000Z",
+              "applied_at": null
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMethod": "Manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135102,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "cb785d90-9a16-4871-b5bd-c6352b45e4df",
+              "record_id": -1906135102,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:21.000Z",
+              "applied_at": "2026-12-04T16:01:21.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135102,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "115e31e5-b941-4c38-bdfe-9120ce36d03f",
+              "record_id": -1906135102,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:21.000Z",
+              "applied_at": "2026-12-04T16:01:22.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMs": 15,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:22.241Z"
+    },
+    {
+      "caseId": "F1",
+      "name": "Fragment write while central replication fails",
+      "repetition": 2,
+      "id": -1906135101,
+      "company": "Arriva",
+      "startedAt": "2026-12-04T16:01:22.244Z",
+      "transactions": [
+        {
+          "appNodeId": 2,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:22.288Z",
+          "finishedAt": "2026-12-04T16:01:22.544Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135101,
+              "Service:Type": "Test",
+              "Service:Company": "Arriva",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 2
+          },
+          "trace": [
+            {
+              "nodeId": 2,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:22.293Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "read",
+              "time": "2026-12-04T16:01:22.294Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:22.544Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 2,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:22.286Z",
+          "finishedAt": "2026-12-04T16:01:22.548Z",
+          "result": {
+            "Service:RDT-ID": -1906135101,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "2e16ea40-f1df-45ed-aa25-155e5fde4f73",
+              "sourceNodeId": 2,
+              "targetNodeId": 0,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 2,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:22.289Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "write",
+              "time": "2026-12-04T16:01:22.293Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:22.546Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 2,
+          "begin": 1796400082289,
+          "commit": 1796400082546
+        },
+        "second": {
+          "nodeId": 2,
+          "begin": 1796400082293,
+          "commit": 1796400082544
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135101,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 2,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "2e16ea40-f1df-45ed-aa25-155e5fde4f73",
+              "record_id": -1906135101,
+              "operation": "update",
+              "source_node": 2,
+              "target_node": 0,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:22.000Z",
+              "applied_at": null
+            }
+          ]
+        }
+      ],
+      "recoveryMethod": "Manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135101,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 2,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "8ddb41f5-873b-43fb-8e40-1312ed5e23cb",
+              "record_id": -1906135101,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:22.000Z",
+              "applied_at": "2026-12-04T16:01:22.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135101,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 2,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "2e16ea40-f1df-45ed-aa25-155e5fde4f73",
+              "record_id": -1906135101,
+              "operation": "update",
+              "source_node": 2,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:22.000Z",
+              "applied_at": "2026-12-04T16:01:22.000Z"
+            }
+          ]
+        }
+      ],
+      "recoveryMs": 22,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:22.624Z"
+    },
+    {
+      "caseId": "F1",
+      "name": "Fragment write while central replication fails",
+      "repetition": 3,
+      "id": -1906135100,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:22.626Z",
+      "transactions": [
+        {
+          "appNodeId": 1,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:22.665Z",
+          "finishedAt": "2026-12-04T16:01:22.917Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135100,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 1
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:22.665Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "read",
+              "time": "2026-12-04T16:01:22.666Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:22.917Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 1,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:22.664Z",
+          "finishedAt": "2026-12-04T16:01:22.922Z",
+          "result": {
+            "Service:RDT-ID": -1906135100,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "c577058a-c85b-4478-a6ca-3cf0f72e54c8",
+              "sourceNodeId": 1,
+              "targetNodeId": 0,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:22.665Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "write",
+              "time": "2026-12-04T16:01:22.668Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:22.921Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 1,
+          "begin": 1796400082665,
+          "commit": 1796400082921
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400082665,
+          "commit": 1796400082917
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135100,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "c577058a-c85b-4478-a6ca-3cf0f72e54c8",
+              "record_id": -1906135100,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:22.000Z",
+              "applied_at": null
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMethod": "Manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135100,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "0202f244-7d51-4b31-bd91-1f5f7dab88d7",
+              "record_id": -1906135100,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:22.000Z",
+              "applied_at": "2026-12-04T16:01:22.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135100,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "c577058a-c85b-4478-a6ca-3cf0f72e54c8",
+              "record_id": -1906135100,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:22.000Z",
+              "applied_at": "2026-12-04T16:01:22.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMs": 16,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:22.993Z"
+    },
+    {
+      "caseId": "F2",
+      "name": "Central recovers missed writes",
+      "repetition": 1,
+      "id": -1906135099,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:22.995Z",
+      "transactions": [
+        {
+          "appNodeId": 1,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:23.045Z",
+          "finishedAt": "2026-12-04T16:01:23.299Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135099,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 1
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:23.046Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "read",
+              "time": "2026-12-04T16:01:23.047Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:23.299Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 1,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:23.045Z",
+          "finishedAt": "2026-12-04T16:01:23.304Z",
+          "result": {
+            "Service:RDT-ID": -1906135099,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "141a9a2c-c4bf-4a1b-b190-3ecc944c16b1",
+              "sourceNodeId": 1,
+              "targetNodeId": 0,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:23.046Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "write",
+              "time": "2026-12-04T16:01:23.049Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:23.302Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 1,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:23.306Z",
+          "finishedAt": "2026-12-04T16:01:23.312Z",
+          "result": {
+            "Service:RDT-ID": -1906135099,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0,
+            "replication": {
+              "operationId": "fb28d309-80f8-48bf-ab69-ba7eb7fc324b",
+              "sourceNodeId": 1,
+              "targetNodeId": 0,
+              "version": "3",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:23.307Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "write",
+              "time": "2026-12-04T16:01:23.310Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:23.312Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 1,
+          "begin": 1796400083046,
+          "commit": 1796400083302
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400083046,
+          "commit": 1796400083299
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135099,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "fb28d309-80f8-48bf-ab69-ba7eb7fc324b",
+              "record_id": -1906135099,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:23.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "141a9a2c-c4bf-4a1b-b190-3ecc944c16b1",
+              "record_id": -1906135099,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:23.000Z",
+              "applied_at": null
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMethod": "Background worker; no manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135099,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "c0e3bbe1-e34d-447f-923a-6a8fa6f71564",
+              "record_id": -1906135099,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:23.000Z",
+              "applied_at": "2026-12-04T16:01:23.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135099,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "fb28d309-80f8-48bf-ab69-ba7eb7fc324b",
+              "record_id": -1906135099,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:23.000Z",
+              "applied_at": "2026-12-04T16:01:27.000Z"
+            },
+            {
+              "operation_id": "141a9a2c-c4bf-4a1b-b190-3ecc944c16b1",
+              "record_id": -1906135099,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:23.000Z",
+              "applied_at": "2026-12-04T16:01:27.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMs": 4042,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:27.412Z"
+    },
+    {
+      "caseId": "F2",
+      "name": "Central recovers missed writes",
+      "repetition": 2,
+      "id": -1906135098,
+      "company": "Arriva",
+      "startedAt": "2026-12-04T16:01:27.414Z",
+      "transactions": [
+        {
+          "appNodeId": 2,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:27.452Z",
+          "finishedAt": "2026-12-04T16:01:27.704Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135098,
+              "Service:Type": "Test",
+              "Service:Company": "Arriva",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 2
+          },
+          "trace": [
+            {
+              "nodeId": 2,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:27.452Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "read",
+              "time": "2026-12-04T16:01:27.453Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:27.704Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 2,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:27.451Z",
+          "finishedAt": "2026-12-04T16:01:27.709Z",
+          "result": {
+            "Service:RDT-ID": -1906135098,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "8d97aea1-940a-4923-9879-9a7ae3eddeb0",
+              "sourceNodeId": 2,
+              "targetNodeId": 0,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 2,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:27.452Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "write",
+              "time": "2026-12-04T16:01:27.454Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:27.708Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 2,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:27.711Z",
+          "finishedAt": "2026-12-04T16:01:27.717Z",
+          "result": {
+            "Service:RDT-ID": -1906135098,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0,
+            "replication": {
+              "operationId": "d7377db4-8d6a-43d1-9f7e-434c52213e59",
+              "sourceNodeId": 2,
+              "targetNodeId": 0,
+              "version": "3",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 2,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:27.711Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "write",
+              "time": "2026-12-04T16:01:27.714Z"
+            },
+            {
+              "nodeId": 2,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:27.716Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 2,
+          "begin": 1796400087452,
+          "commit": 1796400087708
+        },
+        "second": {
+          "nodeId": 2,
+          "begin": 1796400087452,
+          "commit": 1796400087704
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135098,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "3",
+            "source_node": 2,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "d7377db4-8d6a-43d1-9f7e-434c52213e59",
+              "record_id": -1906135098,
+              "operation": "update",
+              "source_node": 2,
+              "target_node": 0,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:27.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "8d97aea1-940a-4923-9879-9a7ae3eddeb0",
+              "record_id": -1906135098,
+              "operation": "update",
+              "source_node": 2,
+              "target_node": 0,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:27.000Z",
+              "applied_at": null
+            }
+          ]
+        }
+      ],
+      "recoveryMethod": "Background worker; no manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135098,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "3",
+            "source_node": 2,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "dc7fc2b0-431a-47d2-a9d7-faff07a35f3d",
+              "record_id": -1906135098,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:27.000Z",
+              "applied_at": "2026-12-04T16:01:27.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135098,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "3",
+            "source_node": 2,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "d7377db4-8d6a-43d1-9f7e-434c52213e59",
+              "record_id": -1906135098,
+              "operation": "update",
+              "source_node": 2,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:27.000Z",
+              "applied_at": "2026-12-04T16:01:32.000Z"
+            },
+            {
+              "operation_id": "8d97aea1-940a-4923-9879-9a7ae3eddeb0",
+              "record_id": -1906135098,
+              "operation": "update",
+              "source_node": 2,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:27.000Z",
+              "applied_at": "2026-12-04T16:01:32.000Z"
+            }
+          ]
+        }
+      ],
+      "recoveryMs": 4694,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:32.464Z"
+    },
+    {
+      "caseId": "F2",
+      "name": "Central recovers missed writes",
+      "repetition": 3,
+      "id": -1906135097,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:32.467Z",
+      "transactions": [
+        {
+          "appNodeId": 1,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:32.516Z",
+          "finishedAt": "2026-12-04T16:01:32.769Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135097,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 1
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:32.517Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "read",
+              "time": "2026-12-04T16:01:32.518Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:32.769Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 1,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:32.516Z",
+          "finishedAt": "2026-12-04T16:01:32.774Z",
+          "result": {
+            "Service:RDT-ID": -1906135097,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "2261a75b-8fa6-48a0-905d-0f1a7813b8cc",
+              "sourceNodeId": 1,
+              "targetNodeId": 0,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:32.517Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "write",
+              "time": "2026-12-04T16:01:32.521Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:32.773Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 1,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:32.776Z",
+          "finishedAt": "2026-12-04T16:01:32.781Z",
+          "result": {
+            "Service:RDT-ID": -1906135097,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0,
+            "replication": {
+              "operationId": "5edbfcd6-3d2e-47a0-b540-a67cc446a487",
+              "sourceNodeId": 1,
+              "targetNodeId": 0,
+              "version": "3",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 1,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:32.777Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "write",
+              "time": "2026-12-04T16:01:32.779Z"
+            },
+            {
+              "nodeId": 1,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:32.780Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 1,
+          "begin": 1796400092517,
+          "commit": 1796400092773
+        },
+        "second": {
+          "nodeId": 1,
+          "begin": 1796400092517,
+          "commit": 1796400092769
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135097,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "5edbfcd6-3d2e-47a0-b540-a67cc446a487",
+              "record_id": -1906135097,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:32.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "2261a75b-8fa6-48a0-905d-0f1a7813b8cc",
+              "record_id": -1906135097,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:32.000Z",
+              "applied_at": null
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMethod": "Background worker; no manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135097,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "a58c9c79-0fa3-433d-847b-23a91d776bfc",
+              "record_id": -1906135097,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:32.000Z",
+              "applied_at": "2026-12-04T16:01:32.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135097,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 1,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "5edbfcd6-3d2e-47a0-b540-a67cc446a487",
+              "record_id": -1906135097,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:32.000Z",
+              "applied_at": "2026-12-04T16:01:37.000Z"
+            },
+            {
+              "operation_id": "2261a75b-8fa6-48a0-905d-0f1a7813b8cc",
+              "record_id": -1906135097,
+              "operation": "update",
+              "source_node": 1,
+              "target_node": 0,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:32.000Z",
+              "applied_at": "2026-12-04T16:01:37.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMs": 4602,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:37.436Z"
+    },
+    {
+      "caseId": "F3",
+      "name": "Central write while fragment replication fails",
+      "repetition": 1,
+      "id": -1906135096,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:37.437Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:37.486Z",
+          "finishedAt": "2026-12-04T16:01:37.738Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135096,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 0
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:37.486Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "read",
+              "time": "2026-12-04T16:01:37.487Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:37.738Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:37.485Z",
+          "finishedAt": "2026-12-04T16:01:37.742Z",
+          "result": {
+            "Service:RDT-ID": -1906135096,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "d0a84d46-8484-4e91-977e-bf79b1100764",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:37.486Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:37.488Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:37.741Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400097486,
+          "commit": 1796400097741
+        },
+        "second": {
+          "nodeId": 0,
+          "begin": 1796400097486,
+          "commit": 1796400097738
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135096,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "d0a84d46-8484-4e91-977e-bf79b1100764",
+              "record_id": -1906135096,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:37.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "499d522f-4e22-42e3-b01c-b6d2cd7edf87",
+              "record_id": -1906135096,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:37.000Z",
+              "applied_at": "2026-12-04T16:01:37.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMethod": "Manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135096,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "d0a84d46-8484-4e91-977e-bf79b1100764",
+              "record_id": -1906135096,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:37.000Z",
+              "applied_at": "2026-12-04T16:01:37.000Z"
+            },
+            {
+              "operation_id": "499d522f-4e22-42e3-b01c-b6d2cd7edf87",
+              "record_id": -1906135096,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:37.000Z",
+              "applied_at": "2026-12-04T16:01:37.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135096,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMs": 17,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:37.804Z"
+    },
+    {
+      "caseId": "F3",
+      "name": "Central write while fragment replication fails",
+      "repetition": 2,
+      "id": -1906135095,
+      "company": "Arriva",
+      "startedAt": "2026-12-04T16:01:37.806Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:37.854Z",
+          "finishedAt": "2026-12-04T16:01:38.106Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135095,
+              "Service:Type": "Test",
+              "Service:Company": "Arriva",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 0
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:37.854Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "read",
+              "time": "2026-12-04T16:01:37.855Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:38.106Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:37.852Z",
+          "finishedAt": "2026-12-04T16:01:38.110Z",
+          "result": {
+            "Service:RDT-ID": -1906135095,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "a3b61a6d-4efd-42bd-b4df-7dbaf63e9405",
+              "sourceNodeId": 0,
+              "targetNodeId": 2,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:37.854Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:37.858Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:38.110Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400097854,
+          "commit": 1796400098110
+        },
+        "second": {
+          "nodeId": 0,
+          "begin": 1796400097854,
+          "commit": 1796400098106
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135095,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "a3b61a6d-4efd-42bd-b4df-7dbaf63e9405",
+              "record_id": -1906135095,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:37.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "a373acef-a57f-4770-af4b-5e5ed17fa387",
+              "record_id": -1906135095,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:37.000Z",
+              "applied_at": "2026-12-04T16:01:37.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": false,
+          "error": "ECONNREFUSED"
+        }
+      ],
+      "recoveryMethod": "Manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135095,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "a3b61a6d-4efd-42bd-b4df-7dbaf63e9405",
+              "record_id": -1906135095,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:37.000Z",
+              "applied_at": "2026-12-04T16:01:38.000Z"
+            },
+            {
+              "operation_id": "a373acef-a57f-4770-af4b-5e5ed17fa387",
+              "record_id": -1906135095,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:37.000Z",
+              "applied_at": "2026-12-04T16:01:37.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135095,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        }
+      ],
+      "recoveryMs": 22,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:38.196Z"
+    },
+    {
+      "caseId": "F3",
+      "name": "Central write while fragment replication fails",
+      "repetition": 3,
+      "id": -1906135094,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:38.198Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:38.232Z",
+          "finishedAt": "2026-12-04T16:01:38.483Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135094,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 0
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:38.232Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "read",
+              "time": "2026-12-04T16:01:38.232Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:38.483Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:38.231Z",
+          "finishedAt": "2026-12-04T16:01:38.487Z",
+          "result": {
+            "Service:RDT-ID": -1906135094,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "80f6f29f-08ff-4e2e-9967-081947bf7225",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:38.232Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:38.233Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:38.486Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400098232,
+          "commit": 1796400098486
+        },
+        "second": {
+          "nodeId": 0,
+          "begin": 1796400098232,
+          "commit": 1796400098483
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135094,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "80f6f29f-08ff-4e2e-9967-081947bf7225",
+              "record_id": -1906135094,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "3e90c615-e5b6-41c4-872f-d13fe589ef0d",
+              "record_id": -1906135094,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": "2026-12-04T16:01:38.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMethod": "Manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135094,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "80f6f29f-08ff-4e2e-9967-081947bf7225",
+              "record_id": -1906135094,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": "2026-12-04T16:01:38.000Z"
+            },
+            {
+              "operation_id": "3e90c615-e5b6-41c4-872f-d13fe589ef0d",
+              "record_id": -1906135094,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": "2026-12-04T16:01:38.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135094,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1
+          },
+          "version": {
+            "company": "NS",
+            "version": "2",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMs": 20,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:38.548Z"
+    },
+    {
+      "caseId": "F4",
+      "name": "Fragment recovers missed writes",
+      "repetition": 1,
+      "id": -1906135093,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:38.549Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:38.584Z",
+          "finishedAt": "2026-12-04T16:01:38.836Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135093,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 0
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:38.584Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "read",
+              "time": "2026-12-04T16:01:38.585Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:38.836Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:38.584Z",
+          "finishedAt": "2026-12-04T16:01:38.839Z",
+          "result": {
+            "Service:RDT-ID": -1906135093,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "2fb84e23-3a7c-446c-8d2e-c956875bc88f",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:38.584Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:38.585Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:38.838Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:38.842Z",
+          "finishedAt": "2026-12-04T16:01:38.846Z",
+          "result": {
+            "Service:RDT-ID": -1906135093,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0,
+            "replication": {
+              "operationId": "403ac4db-8992-4e73-8fc6-05d125985c16",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "3",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:38.842Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:38.844Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:38.845Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400098584,
+          "commit": 1796400098838
+        },
+        "second": {
+          "nodeId": 0,
+          "begin": 1796400098584,
+          "commit": 1796400098836
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135093,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "403ac4db-8992-4e73-8fc6-05d125985c16",
+              "record_id": -1906135093,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "2fb84e23-3a7c-446c-8d2e-c956875bc88f",
+              "record_id": -1906135093,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "a3c7801c-ce62-4496-b7c9-3f74b00e8983",
+              "record_id": -1906135093,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": "2026-12-04T16:01:38.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMethod": "Background worker; no manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135093,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "403ac4db-8992-4e73-8fc6-05d125985c16",
+              "record_id": -1906135093,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": "2026-12-04T16:01:42.000Z"
+            },
+            {
+              "operation_id": "2fb84e23-3a7c-446c-8d2e-c956875bc88f",
+              "record_id": -1906135093,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": "2026-12-04T16:01:42.000Z"
+            },
+            {
+              "operation_id": "a3c7801c-ce62-4496-b7c9-3f74b00e8983",
+              "record_id": -1906135093,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:38.000Z",
+              "applied_at": "2026-12-04T16:01:38.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135093,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMs": 3503,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:42.415Z"
+    },
+    {
+      "caseId": "F4",
+      "name": "Fragment recovers missed writes",
+      "repetition": 2,
+      "id": -1906135092,
+      "company": "Arriva",
+      "startedAt": "2026-12-04T16:01:42.416Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:42.452Z",
+          "finishedAt": "2026-12-04T16:01:42.704Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135092,
+              "Service:Type": "Test",
+              "Service:Company": "Arriva",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 0
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:42.453Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "read",
+              "time": "2026-12-04T16:01:42.453Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:42.704Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:42.452Z",
+          "finishedAt": "2026-12-04T16:01:42.707Z",
+          "result": {
+            "Service:RDT-ID": -1906135092,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "fa541570-3497-4701-a0d2-d190a8465301",
+              "sourceNodeId": 0,
+              "targetNodeId": 2,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:42.453Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:42.454Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:42.706Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:42.708Z",
+          "finishedAt": "2026-12-04T16:01:42.712Z",
+          "result": {
+            "Service:RDT-ID": -1906135092,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0,
+            "replication": {
+              "operationId": "0c8ba82a-f33c-4959-8407-742217e91ba3",
+              "sourceNodeId": 0,
+              "targetNodeId": 2,
+              "version": "3",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:42.709Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:42.710Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:42.711Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400102453,
+          "commit": 1796400102706
+        },
+        "second": {
+          "nodeId": 0,
+          "begin": 1796400102453,
+          "commit": 1796400102704
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135092,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "3",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "0c8ba82a-f33c-4959-8407-742217e91ba3",
+              "record_id": -1906135092,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:42.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "fa541570-3497-4701-a0d2-d190a8465301",
+              "record_id": -1906135092,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:42.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "71bd6e83-4016-4a77-8860-fe1e91a599f1",
+              "record_id": -1906135092,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:42.000Z",
+              "applied_at": "2026-12-04T16:01:42.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": false,
+          "error": "ECONNREFUSED"
+        }
+      ],
+      "recoveryMethod": "Background worker; no manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135092,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "3",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "0c8ba82a-f33c-4959-8407-742217e91ba3",
+              "record_id": -1906135092,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:42.000Z",
+              "applied_at": "2026-12-04T16:01:47.000Z"
+            },
+            {
+              "operation_id": "fa541570-3497-4701-a0d2-d190a8465301",
+              "record_id": -1906135092,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:42.000Z",
+              "applied_at": "2026-12-04T16:01:47.000Z"
+            },
+            {
+              "operation_id": "71bd6e83-4016-4a77-8860-fe1e91a599f1",
+              "record_id": -1906135092,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 2,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:42.000Z",
+              "applied_at": "2026-12-04T16:01:42.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135092,
+            "Service:Type": "Test",
+            "Service:Company": "Arriva",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "Arriva",
+            "version": "3",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        }
+      ],
+      "recoveryMs": 4661,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:47.417Z"
+    },
+    {
+      "caseId": "F4",
+      "name": "Fragment recovers missed writes",
+      "repetition": 3,
+      "id": -1906135091,
+      "company": "NS",
+      "startedAt": "2026-12-04T16:01:47.419Z",
+      "transactions": [
+        {
+          "appNodeId": 0,
+          "operation": "read",
+          "startedAt": "2026-12-04T16:01:47.463Z",
+          "finishedAt": "2026-12-04T16:01:47.718Z",
+          "result": {
+            "record": {
+              "Service:RDT-ID": -1906135091,
+              "Service:Type": "Test",
+              "Service:Company": "NS",
+              "Service:Train number": 999,
+              "Service:Completely cancelled": 0
+            },
+            "nodeId": 0
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:47.465Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "read",
+              "time": "2026-12-04T16:01:47.466Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:47.718Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:47.463Z",
+          "finishedAt": "2026-12-04T16:01:47.720Z",
+          "result": {
+            "Service:RDT-ID": -1906135091,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 1,
+            "replication": {
+              "operationId": "fee5908d-d4e9-4d84-a08d-f7edc71f487b",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "2",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:47.464Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:47.467Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:47.719Z"
+            }
+          ]
+        },
+        {
+          "appNodeId": 0,
+          "operation": "update",
+          "startedAt": "2026-12-04T16:01:47.722Z",
+          "finishedAt": "2026-12-04T16:01:47.726Z",
+          "result": {
+            "Service:RDT-ID": -1906135091,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0,
+            "replication": {
+              "operationId": "2040f63c-f776-4486-a066-b9287ee918d0",
+              "sourceNodeId": 0,
+              "targetNodeId": 1,
+              "version": "3",
+              "status": "pending"
+            }
+          },
+          "trace": [
+            {
+              "nodeId": 0,
+              "phase": "begin",
+              "time": "2026-12-04T16:01:47.723Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "write",
+              "time": "2026-12-04T16:01:47.724Z"
+            },
+            {
+              "nodeId": 0,
+              "phase": "commit",
+              "time": "2026-12-04T16:01:47.725Z"
+            }
+          ]
+        }
+      ],
+      "overlap": {
+        "first": {
+          "nodeId": 0,
+          "begin": 1796400107464,
+          "commit": 1796400107719
+        },
+        "second": {
+          "nodeId": 0,
+          "begin": 1796400107465,
+          "commit": 1796400107718
+        }
+      },
+      "duringFailure": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135091,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "2040f63c-f776-4486-a066-b9287ee918d0",
+              "record_id": -1906135091,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:47.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "fee5908d-d4e9-4d84-a08d-f7edc71f487b",
+              "record_id": -1906135091,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "pending",
+              "created_at": "2026-12-04T16:01:47.000Z",
+              "applied_at": null
+            },
+            {
+              "operation_id": "c441189c-ed76-4947-b8d4-35dc82a233e7",
+              "record_id": -1906135091,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:47.000Z",
+              "applied_at": "2026-12-04T16:01:47.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": false,
+          "error": "ECONNREFUSED"
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMethod": "Background worker; no manual recovery request",
+      "after": [
+        {
+          "nodeId": 0,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135091,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": [
+            {
+              "operation_id": "2040f63c-f776-4486-a066-b9287ee918d0",
+              "record_id": -1906135091,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:47.000Z",
+              "applied_at": "2026-12-04T16:01:52.000Z"
+            },
+            {
+              "operation_id": "fee5908d-d4e9-4d84-a08d-f7edc71f487b",
+              "record_id": -1906135091,
+              "operation": "update",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:47.000Z",
+              "applied_at": "2026-12-04T16:01:52.000Z"
+            },
+            {
+              "operation_id": "c441189c-ed76-4947-b8d4-35dc82a233e7",
+              "record_id": -1906135091,
+              "operation": "create",
+              "source_node": 0,
+              "target_node": 1,
+              "status": "applied",
+              "created_at": "2026-12-04T16:01:47.000Z",
+              "applied_at": "2026-12-04T16:01:47.000Z"
+            }
+          ]
+        },
+        {
+          "nodeId": 1,
+          "available": true,
+          "record": {
+            "Service:RDT-ID": -1906135091,
+            "Service:Type": "Test",
+            "Service:Company": "NS",
+            "Service:Train number": 999,
+            "Service:Completely cancelled": 0
+          },
+          "version": {
+            "company": "NS",
+            "version": "3",
+            "source_node": 0,
+            "is_deleted": 0
+          },
+          "logs": []
+        },
+        {
+          "nodeId": 2,
+          "available": true,
+          "record": null,
+          "version": null,
+          "logs": []
+        }
+      ],
+      "recoveryMs": 4646,
+      "passed": true,
+      "cleanup": "Test row removed; replication logs, receipts, and deletion markers retained.",
+      "finishedAt": "2026-12-04T16:01:52.415Z"
+    }
+  ],
+  "databaseServers": [
+    {
+      "nodeId": 0,
+      "databaseVersion": "8.0.46-0ubuntu0.24.04.5"
+    },
+    {
+      "nodeId": 1,
+      "databaseVersion": "8.0.46-0ubuntu0.24.04.5"
+    },
+    {
+      "nodeId": 2,
+      "databaseVersion": "8.0.46-0ubuntu0.24.04.5"
+    }
+  ],
+  "passed": 21,
+  "failed": 0,
+  "finishedAt": "2026-12-04T16:01:52.431Z"
+}

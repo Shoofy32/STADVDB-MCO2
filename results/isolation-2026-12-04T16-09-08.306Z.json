@@ -1,0 +1,449 @@
+{
+  "startedAt": "2026-12-04T16:09:08.306Z",
+  "clients": 24,
+  "seconds": 15,
+  "repetitions": 3,
+  "levels": [
+    {
+      "isolation": "READ UNCOMMITTED",
+      "runs": [
+        {
+          "rep": 1,
+          "dirtyReads": 3,
+          "probes": [
+            {
+              "seen": 1,
+              "readMs": 9,
+              "readBeforeCommit": true,
+              "dirty": true
+            },
+            {
+              "seen": 1,
+              "readMs": 6,
+              "readBeforeCommit": true,
+              "dirty": true
+            },
+            {
+              "seen": 1,
+              "readMs": 7,
+              "readBeforeCommit": true,
+              "dirty": true
+            }
+          ],
+          "committed": 5537,
+          "reads": 2771,
+          "writes": 2766,
+          "throughputPerSec": 369.1,
+          "errors": 0,
+          "errorKinds": {},
+          "meanLatencyMs": 65.1,
+          "p95LatencyMs": 130,
+          "converged": true,
+          "serverErrorCodes": {}
+        },
+        {
+          "rep": 2,
+          "dirtyReads": 3,
+          "probes": [
+            {
+              "seen": 1,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": true
+            },
+            {
+              "seen": 1,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": true
+            },
+            {
+              "seen": 1,
+              "readMs": 4,
+              "readBeforeCommit": true,
+              "dirty": true
+            }
+          ],
+          "committed": 5806,
+          "reads": 2950,
+          "writes": 2856,
+          "throughputPerSec": 387.1,
+          "errors": 0,
+          "errorKinds": {},
+          "meanLatencyMs": 62.2,
+          "p95LatencyMs": 121,
+          "converged": true,
+          "serverErrorCodes": {}
+        },
+        {
+          "rep": 3,
+          "dirtyReads": 3,
+          "probes": [
+            {
+              "seen": 1,
+              "readMs": 4,
+              "readBeforeCommit": true,
+              "dirty": true
+            },
+            {
+              "seen": 1,
+              "readMs": 4,
+              "readBeforeCommit": true,
+              "dirty": true
+            },
+            {
+              "seen": 1,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": true
+            }
+          ],
+          "committed": 6050,
+          "reads": 3108,
+          "writes": 2942,
+          "throughputPerSec": 403.3,
+          "errors": 0,
+          "errorKinds": {},
+          "meanLatencyMs": 59.6,
+          "p95LatencyMs": 125,
+          "converged": true,
+          "serverErrorCodes": {}
+        }
+      ]
+    },
+    {
+      "isolation": "READ COMMITTED",
+      "runs": [
+        {
+          "rep": 1,
+          "dirtyReads": 0,
+          "probes": [
+            {
+              "seen": 0,
+              "readMs": 9,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 7,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 9,
+              "readBeforeCommit": true,
+              "dirty": false
+            }
+          ],
+          "committed": 5740,
+          "reads": 2811,
+          "writes": 2929,
+          "throughputPerSec": 382.7,
+          "errors": 0,
+          "errorKinds": {},
+          "meanLatencyMs": 62.8,
+          "p95LatencyMs": 130,
+          "converged": true,
+          "serverErrorCodes": {}
+        },
+        {
+          "rep": 2,
+          "dirtyReads": 0,
+          "probes": [
+            {
+              "seen": 0,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 3,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 6,
+              "readBeforeCommit": true,
+              "dirty": false
+            }
+          ],
+          "committed": 6289,
+          "reads": 3139,
+          "writes": 3150,
+          "throughputPerSec": 419.3,
+          "errors": 0,
+          "errorKinds": {},
+          "meanLatencyMs": 57.3,
+          "p95LatencyMs": 120,
+          "converged": true,
+          "serverErrorCodes": {}
+        },
+        {
+          "rep": 3,
+          "dirtyReads": 0,
+          "probes": [
+            {
+              "seen": 0,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": false
+            }
+          ],
+          "committed": 6051,
+          "reads": 2983,
+          "writes": 3068,
+          "throughputPerSec": 403.4,
+          "errors": 0,
+          "errorKinds": {},
+          "meanLatencyMs": 59.6,
+          "p95LatencyMs": 126,
+          "converged": true,
+          "serverErrorCodes": {}
+        }
+      ]
+    },
+    {
+      "isolation": "REPEATABLE READ",
+      "runs": [
+        {
+          "rep": 1,
+          "dirtyReads": 0,
+          "probes": [
+            {
+              "seen": 0,
+              "readMs": 13,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 6,
+              "readBeforeCommit": true,
+              "dirty": false
+            }
+          ],
+          "committed": 4977,
+          "reads": 2469,
+          "writes": 2508,
+          "throughputPerSec": 331.8,
+          "errors": 0,
+          "errorKinds": {},
+          "meanLatencyMs": 72.5,
+          "p95LatencyMs": 155,
+          "converged": true,
+          "serverErrorCodes": {}
+        },
+        {
+          "rep": 2,
+          "dirtyReads": 0,
+          "probes": [
+            {
+              "seen": 0,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 6,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 6,
+              "readBeforeCommit": true,
+              "dirty": false
+            }
+          ],
+          "committed": 5604,
+          "reads": 2744,
+          "writes": 2860,
+          "throughputPerSec": 373.6,
+          "errors": 0,
+          "errorKinds": {},
+          "meanLatencyMs": 64.4,
+          "p95LatencyMs": 133,
+          "converged": true,
+          "serverErrorCodes": {}
+        },
+        {
+          "rep": 3,
+          "dirtyReads": 0,
+          "probes": [
+            {
+              "seen": 0,
+              "readMs": 4,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 5,
+              "readBeforeCommit": true,
+              "dirty": false
+            },
+            {
+              "seen": 0,
+              "readMs": 6,
+              "readBeforeCommit": true,
+              "dirty": false
+            }
+          ],
+          "committed": 5602,
+          "reads": 2774,
+          "writes": 2828,
+          "throughputPerSec": 373.5,
+          "errors": 0,
+          "errorKinds": {},
+          "meanLatencyMs": 64.4,
+          "p95LatencyMs": 135,
+          "converged": true,
+          "serverErrorCodes": {}
+        }
+      ]
+    },
+    {
+      "isolation": "SERIALIZABLE",
+      "runs": [
+        {
+          "rep": 1,
+          "dirtyReads": 0,
+          "probes": [
+            {
+              "seen": 1,
+              "readMs": 469,
+              "readBeforeCommit": false,
+              "dirty": false
+            },
+            {
+              "seen": 1,
+              "readMs": 468,
+              "readBeforeCommit": false,
+              "dirty": false
+            },
+            {
+              "seen": 1,
+              "readMs": 471,
+              "readBeforeCommit": false,
+              "dirty": false
+            }
+          ],
+          "committed": 4600,
+          "reads": 2587,
+          "writes": 2013,
+          "throughputPerSec": 306.7,
+          "errors": 604,
+          "errorKinds": {
+            "An unexpected error occurred.": 604
+          },
+          "meanLatencyMs": 69.5,
+          "p95LatencyMs": 131,
+          "converged": true,
+          "serverErrorCodes": {
+            "ER_LOCK_DEADLOCK": 604
+          }
+        },
+        {
+          "rep": 2,
+          "dirtyReads": 0,
+          "probes": [
+            {
+              "seen": 1,
+              "readMs": 465,
+              "readBeforeCommit": false,
+              "dirty": false
+            },
+            {
+              "seen": 1,
+              "readMs": 466,
+              "readBeforeCommit": false,
+              "dirty": false
+            },
+            {
+              "seen": 1,
+              "readMs": 469,
+              "readBeforeCommit": false,
+              "dirty": false
+            }
+          ],
+          "committed": 5404,
+          "reads": 3028,
+          "writes": 2376,
+          "throughputPerSec": 360.3,
+          "errors": 788,
+          "errorKinds": {
+            "An unexpected error occurred.": 788
+          },
+          "meanLatencyMs": 58.7,
+          "p95LatencyMs": 105,
+          "converged": true,
+          "serverErrorCodes": {
+            "ER_LOCK_DEADLOCK": 788
+          }
+        },
+        {
+          "rep": 3,
+          "dirtyReads": 0,
+          "probes": [
+            {
+              "seen": 1,
+              "readMs": 470,
+              "readBeforeCommit": false,
+              "dirty": false
+            },
+            {
+              "seen": 1,
+              "readMs": 465,
+              "readBeforeCommit": false,
+              "dirty": false
+            },
+            {
+              "seen": 1,
+              "readMs": 467,
+              "readBeforeCommit": false,
+              "dirty": false
+            }
+          ],
+          "committed": 5570,
+          "reads": 3097,
+          "writes": 2473,
+          "throughputPerSec": 371.3,
+          "errors": 739,
+          "errorKinds": {
+            "An unexpected error occurred.": 739
+          },
+          "meanLatencyMs": 57.7,
+          "p95LatencyMs": 105,
+          "converged": true,
+          "serverErrorCodes": {
+            "ER_LOCK_DEADLOCK": 739
+          }
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-04T16:14:13.363Z"
+}
